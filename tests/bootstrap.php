@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+if (PHP_SAPI !== 'cli') {
+    exit;
+}
+
 $candidates = [
     dirname(__DIR__, 3) . '/autoload.php',
     dirname(__DIR__) . '/vendor/autoload.php',
@@ -20,7 +24,9 @@ if ($autoload === null) {
     exit(1);
 }
 
+require_once __DIR__ . '/stub-service-dependencies.php';
 require_once $autoload;
+require_once __DIR__ . '/stub-wordpress.php';
 
 spl_autoload_register(static function (string $class): void {
     $prefix = 'WonderWp\\Component\\Task\\Tests\\';
@@ -33,3 +39,5 @@ spl_autoload_register(static function (string $class): void {
         require_once $file;
     }
 });
+
+$GLOBALS['wwp_test_actions'] = [];

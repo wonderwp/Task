@@ -1,5 +1,7 @@
 <?php
 
+defined('ABSPATH') || exit;
+
 use WonderWp\Component\PluginSkeleton\Exception\ServiceNotFoundException;
 use WonderWp\Component\Service\ServiceInterface;
 use WonderWp\Component\PluginSkeleton\ManagerInterface;
