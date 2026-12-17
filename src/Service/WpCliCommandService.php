@@ -12,7 +12,11 @@ class WpCliCommandService extends AbstractCommandService
 
     public function registerCommand(CommandInterface $command): CommandRegistrationResponseInterface
     {
-        /** @var WpCliCommandInterface $command */
+        // Also reached by projects that call registerCommand() themselves: never touch \WP_CLI outside WP-CLI.
+        if (!$command instanceof WpCliCommandInterface || !$this->isWpCliRun()) {
+            return new CommandRegistrationResponse(500, CommandRegistrationResponseInterface::ERROR);
+        }
+
         $registered = \WP_CLI::add_command($command::getName(), $command, $command::getArgsDefinition());
 
         $code = $registered ? 200 : 500;
