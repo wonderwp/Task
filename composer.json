@@ -22,10 +22,18 @@
     }
   ],
   "require": {
-    "php": "^8.3"
+    "php": "^8.3",
+    "wonderwp/dependency-injection": "dev-feature/php_8",
+    "wonderwp/plugin-skeleton": "dev-feature/php_8",
+    "wonderwp/response": "dev-feature/php8",
+    "wonderwp/service": "dev-feature/php_8"
   },
   "require-dev": {
-    "phpunit/phpunit": "^12.0"
+    "phpunit/phpunit": "^12.0",
+    "wp-cli/wp-cli": "^2.5"
+  },
+  "suggest": {
+    "wp-cli/wp-cli": "Provides WP_CLI, WP_CLI_Command and cli\\progress\\Bar when WP-CLI is not installed globally."
   },
   "autoload": {
     "psr-4": {
@@ -36,6 +44,7 @@
     ]
   },
   "minimum-stability": "dev",
+  "prefer-stable": true,
   "autoload-dev": {
     "psr-4": {
       "WonderWp\\Component\\Task\\Tests\\": "tests/"
